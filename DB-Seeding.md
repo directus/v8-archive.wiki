@@ -1,0 +1,1 @@
+Directus needs a standard set of rows and fields in the database to work correctly. In order to create these initial records, we use a system called seeding. These seeds are stored in the [seeds folder](https://github.com/directus/api/tree/master/migrations/db/seeds).
