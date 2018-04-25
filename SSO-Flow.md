@@ -6,4 +6,5 @@ The flow:
 4. Provider redirects back to the API
 5. The API checks the authentication
 6. The API redirects back to the application using the referral domain from the initial step 1 request
-  The API adds the data to the query string. If it's an error, it's going to be in the `?error` parameter, if it's successful, it will add the token in the `token` parameter
+  The API adds the data to the query string. If it's an error, it's going to be in the `?error` parameter, if it's successful, it will add the Request Token in the `token` parameter.
+7. The client will need to use the Request Token from Step 6 to make a request to the API to fetch the Access Token.
