@@ -1,4 +1,5 @@
 * [Installing the app locally](https://github.com/directus/app/wiki/Installing-the-app-locally)
+* [Installing the extensions locally](https://github.com/directus/extensions/wiki/Installing-the-extensions-locally)
 
 ## Requirements
 
