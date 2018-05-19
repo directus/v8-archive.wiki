@@ -2,6 +2,14 @@ Note to self:
 
 1. Clone repo fresh
 2. Remove everything that's not needed in production
+  things that need to stay:
+  * vendor
+  * src
+  * public
+  * config
+  * logs 
+  * migrations
+  * bin
 3. Clone and build the extensions repo, and copy `dist` into `/public/extensions/core`
 4. Install vendor dependencies using optimization flag  
   `composer install -a`
