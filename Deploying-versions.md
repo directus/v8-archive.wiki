@@ -10,6 +10,7 @@ Note to self:
   * logs 
   * migrations
   * bin
+3. Update the version number in `package.json`
 3. Clone and build the extensions repo, and copy `dist` into `/public/extensions/core`
 4. Install vendor dependencies using optimization flag  
   `composer install -a`
