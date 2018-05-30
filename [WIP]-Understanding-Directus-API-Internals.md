@@ -1,6 +1,4 @@
-# Understanding Directus API Internals
-
-## Table of contents
+# Table of contents
 
 - Install locally from source
 - Database schema
