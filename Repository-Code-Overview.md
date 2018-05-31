@@ -1,3 +1,5 @@
+## Overview
+
 - Core code are in `src` directory.
 - Tests are in `tests` directory.
 - Migrations/Seeder are in `migrations` directory.
@@ -6,6 +8,10 @@
 ## Core
 
 All the core code written in PHP.
+
+### Dependencies
+
+See [`composer.json`](https://github.com/directus/api/blob/master/composer.json) file for all the dependencies.
 
 ## Tests
 
