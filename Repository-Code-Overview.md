@@ -9,6 +9,11 @@
 
 All the core code written in PHP.
 
+- Endpoints controllers are in `src/endpoints` directory.
+- Function helpers are in `src/helpers` directory.
+- Core libraries in `src/core/Directus`
+- `web.php` is the http/web entry-point bootstrap.
+
 ### Dependencies
 
 See [`composer.json`](https://github.com/directus/api/blob/master/composer.json) file for all the dependencies.
