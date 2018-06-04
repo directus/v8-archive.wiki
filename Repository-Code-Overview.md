@@ -1,11 +1,11 @@
 ## Overview
 
-- `/bin` – TODO
+- `/bin` – All Directus-specific script files to use it on the command line, such as running tests and install directus.
 - `/config` – Database Configuration
 - [`/docs`](#documentation) API Reference & Documentation
 - `/logs` – Error & Access Logs
 - [`/migrations`](#migrations-and-seeders) Database Migrations & Seeders for version upgrades
-- `/public` – TODO
+- `/public` – The entry point of the API (index.php) and public files, such as assets, uploads, and extensions.
 - [`/src`](#core) – Core Codebase
 - `/tests` Response & Code Tests
 
