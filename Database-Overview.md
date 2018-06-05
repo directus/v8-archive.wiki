@@ -1,20 +1,20 @@
 | Name                          | Description                    
 | ----------------------------- | -------------------------------
-| `directus_activity`           | Stores Directus activity.
-| `directus_activity_read`      | Stores whether an activity has been read by an user.
-| `directus_collection_presets` | StOres user preferences of a collection.
-| `directus_collections`        | Stores collections information. These collections are managed by Directus.
-| `directus_fields`             | Stores fields information related to Directus, such as `interface` and `options`.
-| `directus_files`              | Stores all the uploaded files information uploaded through the API.
-| `directus_folders`            | Stores information for the virtual files folders.
-| `directus_migrations`         | Stores the database migrations files information created by Phinx.
-| `directus_permissions`        | Stores roles permission.
-| `directus_relations`          | Stores the fields relationship to another collection. Many to one, one to many and many to manny.
-| `directus_revisions`          | Stores all the changes made to a record.
-| `directus_roles`              | Stores all roles. One role can be assigned to an user which will determine what permission they have.
-| `directus_settings`           | Stores all the global settings, such as result limit and project name.
-| `directus_user_roles`         | Stores all the roles a user belongs to.
-| `directus_users`              | Stores all the user.
+| `directus_activity`           | Log of all actions (eg: item updates) performed through the API (or App)
+| `directus_activity_read`      | Tracks if a user has seen an Activity/Message item
+| `directus_collection_presets` | User's collection preferences and bookmarks for Item Listing page
+| `directus_collections`        | Information for database tables (collections) managed by Directus
+| `directus_fields`             | Information for database columns (fields) and their interfaces
+| `directus_files`              | Metadata for all files and embeds added to Directus
+| `directus_folders`            | Nestable virtual directories used to organize Directus files
+| `directus_migrations`         | Database schema changes for upgrades/downgrades created by Phinx
+| `directus_permissions`        | Defines specific API access rules for a specific Role
+| `directus_relations`          | Keys and junctions for field-level relationships between collections
+| `directus_revisions`          | The delta and full data snapshot for all item Activity (eg: updates)
+| `directus_roles`              | Listing of user roles that group together sets of permissions
+| `directus_settings`           | Ad-hoc key-value-pairs for storing Global and Extension settings
+| `directus_user_roles`         | Junction table allowing users to possess multiple roles
+| `directus_users`              | Directory of all App and API Users
 
 ## Tables details
 
