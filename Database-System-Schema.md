@@ -1,4 +1,4 @@
-## Table Overview
+## System Table Overview
 
 | Name                          | Description                    
 | ----------------------------- | -------------------------------
@@ -18,147 +18,211 @@
 | `directus_user_roles`         | Junction table allowing users to possess multiple roles
 | `directus_users`              | Directory of all App and API Users
 
-## Table Details
+## System Table Details
 
-### `directus_activity`
+### directus_activity
 
-TODO
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| type                        | "Action type (AUTH, ITEM, ERROR)"                                             | 
+| action                      | "What performed (LOGIN, ATTEMPT, CREATE, UPDATE, DELETE, ALTER)"              | 
+| user                        | Who performed (Foreign Key: directus_users)                                   | 
+| datetime                    | When performed                                                                | 
+| ip                          | IP of who performed                                                           | 
+| user_agent                  | User Agent of who performed                                                   | 
+| collection                  | Collection affected                                                           | 
+| item                        | Item affected                                                                 | 
+| comment                     | Explanation left by who performed                                             | 
 
-| Collection                  | Field                      | Datatype          | 
-|-----------------------------|----------------------------|-------------------| 
-| directus_activity           | id                         | INT               | 
-| directus_activity           | type                       | VARCHAR(45)       | 
-| directus_activity           | action                     | VARCHAR(45)       | 
-| directus_activity           | user                       | INT               | 
-| directus_activity           | datetime                   | DATETIME          | 
-| directus_activity           | ip                         | VARCHAR(50)       | 
-| directus_activity           | user_agent                 | VARCHAR(255)      | 
-| directus_activity           | collection                 | VARCHAR(64)       | 
-| directus_activity           | item                       | VARCHAR(255)      | 
-| directus_activity           | comment                    | TEXT              | 
-| directus_activity_seen      | id                         | INT               | 
-| directus_activity_seen      | activity                   | INT               | 
-| directus_activity_seen      | user                       | INT               | 
-| directus_activity_seen      | read                       | TINYINT           | 
-| directus_activity_seen      | archived                   | TINYINT           | 
-| directus_collection_presets | id                         | INT               | 
-| directus_collection_presets | title                      | VARCHAR(255)      | 
-| directus_collection_presets | user                       | INT               | 
-| directus_collection_presets | group                      | INT               | 
-| directus_collection_presets | collection                 | VARCHAR(64)       | 
-| directus_collection_presets | search_query               | VARCHAR(100)      | 
-| directus_collection_presets | filters                    | TEXT              | 
-| directus_collection_presets | view_type                  | VARCHAR(100)      | 
-| directus_collection_presets | view_query                 | TEXT              | 
-| directus_collection_presets | view_options               | TEXT              | 
-| directus_collections        | id                         | INT               | 
-| directus_collections        | collection                 | VARCHAR(64)       | 
-| directus_collections        | item_name_template         | VARCHAR(255)      | 
-| directus_collections        | preview_url                | VARCHAR(255)      | 
-| directus_collections        | hidden                     | TINYINT (boolean) | 
-| directus_collections        | single                     | TINYINT (boolean) | 
-| directus_collections        | translation                | TEXT              | 
-| directus_collections        | comment                    | VARCHAR(255)      | 
-| directus_collections        | icon                       | VARCHAR(20)       | 
-| directus_fields             | id                         | INT               | 
-| directus_fields             | collection                 | VARCHAR(64)       | 
-| directus_fields             | field                      | VARCHAR(64)       | 
-| directus_fields             | type                       | VARCHAR(64)       | 
-| directus_fields             | relationship_type          | ???               | 
-| directus_fields             | interface                  | VARCHAR(64)       | 
-| directus_fields             | options                    | TEXT              | 
-| directus_fields             | locked                     | TINYINT (boolean) | 
-| directus_fields             | translation                | TEXT              | 
-| directus_fields             | readonly                   | ???               | 
-| directus_fields             | required                   | TINYINT (boolean) | 
-| directus_fields             | sort                       | INT               | 
-| directus_fields             | view_width                 | INT               | 
-| directus_fields             | note                       | VARCHAR(1024)     | 
-| directus_fields             | hidden_input               | TINYINT (boolean) | 
-| directus_fields             | validation                 | VARCHAR(255)      | 
-| directus_fields             | hidden_list                | TINYINT (boolean) | 
-| directus_fields             | group                      | INT               | 
-| directus_files              | id                         | INT               | 
-| directus_files              | filename                   | VARCHAR(255)      | 
-| directus_files              | title                      | VARCHAR(255)      | 
-| directus_files              | description                | TEXT              | 
-| directus_files              | location                   | VARCHAR(200)      | 
-| directus_files              | tags                       | VARCHAR(255)      | 
-| directus_files              | width                      | INT               | 
-| directus_files              | height                     | INT               | 
-| directus_files              | filesize                   | INT               | 
-| directus_files              | duration                   | INT               | 
-| directus_files              | metadata                   | TEXT              | 
-| directus_files              | type                       | VARCHAR(255)      | 
-| directus_files              | charset                    | VARCHAR(50)       | 
-| directus_files              | embed                      | VARCHAR(200)      | 
-| directus_files              | folder                     | INT               | 
-| directus_files              | upload_user                | INT               | 
-| directus_files              | upload_date                | DATETIME          | 
-| directus_files              | storage_adapter            | VARCHAR(50)       | 
-| directus_folders            | id                         | INT               | 
-| directus_folders            | name                       | VARCHAR(255)      | 
-| directus_folders            | parent_folder              | INT               | 
-| directus_migrations         | ???                        | ???               | 
-| directus_permissions        | id                         | INT               | 
-| directus_permissions        | collection                 | VARCHAR(64)       | 
-| directus_permissions        | role                       | INT               | 
-| directus_permissions        | status                     | VARCHAR           | 
-| directus_permissions        | create                     | TINYINT (boolean) | 
-| directus_permissions        | read                       | TINYINT (boolean) | 
-| directus_permissions        | update                     | TINYINT (boolean) | 
-| directus_permissions        | delete                     | TINYINT (boolean) | 
-| directus_permissions        | navigate                   | TINYINT (boolean) | 
-| directus_permissions        | comment                    | TINYINT (boolean) | 
-| directus_permissions        | allowed_statuses           | ???               | 
-| directus_permissions        | read_field_blacklist       | VARCHAR(1000)     | 
-| directus_permissions        | write_field_blacklist      | VARCHAR(1000)     | 
-| directus_relations          | id                         | INT               | 
-| directus_relations          | collection_a               | VARCHAR(64)       | 
-| directus_relations          | field_a                    | VARCHAR(64)       | 
-| directus_relations          | junction_key_a             | VARCHAR(64)       | 
-| directus_relations          | junction_collection        | VARCHAR(64)       | 
-| directus_relations          | junction_mixed_collections | VARCHAR(64)       | 
-| directus_relations          | junction_key_b             | VARCHAR(64)       | 
-| directus_relations          | collection_b               | VARCHAR(64)       | 
-| directus_relations          | field_b                    | VARCHAR(64)       | 
-| directus_revisions          | id                         | INT               | 
-| directus_revisions          | activity                   | INT               | 
-| directus_revisions          | collection                 | VARCHAR(64)       | 
-| directus_revisions          | item                       | VARCHAR(255)      | 
-| directus_revisions          | data                       | TEXT              | 
-| directus_revisions          | delta                      | TEXT              | 
-| directus_revisions          | parent_item                | VARCHAR(255)      | 
-| directus_revisions          | parent_collection          | VARCHAR(64)       | 
-| directus_revisions          | parent_changed             | TINYINT (boolean) | 
-| directus_roles              | id                         | INT               | 
-| directus_roles              | name                       | VARCHAR(100)      | 
-| directus_roles              | description                | VARCHAR(500)      | 
-| directus_roles              | ip_whitelist               | TEXT              | 
-| directus_roles              | nav_blacklist              | TEXT              | 
-| directus_settings           | id                         | INT               | 
-| directus_settings           | scope                      | VARCHAR(64)       | 
-| directus_settings           | key                        | VARCHAR(64)       | 
-| directus_settings           | value                      | VARCHAR(255)      | 
-| directus_user_roles         | id                         | INT               | 
-| directus_user_roles         | user                       | INT               | 
-| directus_user_roles         | role                       | INT               | 
-| directus_users              | id                         | INT               | 
-| directus_users              | status                     | INT               | 
-| directus_users              | first_name                 | VARCHAR(50)       | 
-| directus_users              | last_name                  | VARCHAR(50)       | 
-| directus_users              | email                      | VARCHAR(128)      | 
-| directus_users              | email_notifications        | TINYINT (boolean) | 
-| directus_users              | password                   | VARCHAR(255)      | 
-| directus_users              | avatar                     | INT               | 
-| directus_users              | company                    | VARCHAR(255)      | 
-| directus_users              | title                      | VARCHAR(255)      | 
-| directus_users              | locale                     | VARCHAR(8)        | 
-| directus_users              | high_contrast_mode         | TINYINT (boolean) | 
-| directus_users              | locale_options             | TEXT              | 
-| directus_users              | timezone                   | VARCHAR(32)       | 
-| directus_users              | last_access                | DATETIME          | 
-| directus_users              | last_page                  | VARCHAR(45)       | 
-| directus_users              | token                      | VARCHAR(255)      | 
-| directus_users              | invite_token               | VARCHAR(255)      | 
-| directus_users              | invite_accepted            | TINYINT (boolean) | 
+### directus_activity_seen
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| activity                    | Referenced activity (Foreign Key: directus_activity)                          | 
+| user                        | User who saw (Foreign Key: directus_users)                                    | 
+| seen                        | If the user has seen this item                                                | 
+| archived                    |                                                                               | 
+
+### directus_collection_presets
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| title                       | "Title of bookmark, NULL values define default preset"                        | 
+| user                        | "Assigned user, NULL for global (Foreign Key: directus_users)"                | 
+| role                        | "Assigned role, NULL for global (Foreign Key: directus_roles)"                | 
+| collection                  | Which collection this is for                                                  | 
+| search_query                | Search query string to filter on                                              | 
+| filters                     | JSON of filter options to apply                                               | 
+| view_type                   | Listing view type (eg: tabular)                                               | 
+| view_query                  |                                                                               | 
+| view_options                | JSON of view options used                                                     | 
+
+### directus_collections
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| collection                  | "Name of collection to manage, must match database table"                     | 
+| item_name_template          |                                                                               | 
+| preview_url                 | URL using Twig templating for previewing items in this collection             | 
+| hidden                      | If this collection is globally hidden                                         | 
+| single                      | If this collection will only ever have one item                               | 
+| translation                 | JSON of translations                                                          | 
+| comment                     | A description of this collection                                              | 
+| icon                        | Material Design icon name for the collection                                  | 
+
+### directus_fields
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| collection                  | Name of parent Collection (Foreign Key: directus_collections)                 | 
+| field                       | "Name of field, typically a database column name"                             | 
+| type                        | "Directus datatype, an extended set of SQL datatypes"                         | 
+| relationship_type           |                                                                               | 
+| interface                   | Interface id                                                                  | 
+| options                     | JSON of interface option values                                               | 
+| locked                      | "If this field is locked from editing, typically system fields"               | 
+| translation                 | JSON of translations                                                          | 
+| validation                  | A RegEx to validate the input against                                         | 
+| readonly                    | If the field is globally read-only                                            | 
+| required                    | If the field is required                                                      | 
+| hidden_input                | If the field is hidden globally on the Item Detail page                       | 
+| hidden_list                 | If the field is hidden globally on the Item Listing page                      | 
+| sort                        | Used to order the fields on the item detail page                              | 
+| view_width                  | "Width of field, makes masonry layouts possible (`1`, `2`, `3`, or `4`)"      | 
+| note                        | A helpful note for users                                                      | 
+| group                       |                                                                               | 
+
+### directus_files
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| filename                    | The asset's filesystem name                                                   | 
+| title                       | A label for the asset                                                         | 
+| description                 | A description of the asset                                                    | 
+| location                    | Where the image was taken                                                     | 
+| tags                        | Keywords to assist in searching                                               | 
+| width                       | The width in pixels (images only)                                             | 
+| height                      | The height in pixels (images only)                                            | 
+| filesize                    | The size of the file in bytes                                                 | 
+| duration                    | Length in seconds (videos and embeds only)                                    | 
+| metadata                    | JSON of additional metadata                                                   | 
+| type                        | MIME type of the file                                                         | 
+| charset                     |                                                                               | 
+| embed                       | Remote ID for external assets                                                 | 
+| folder                      | Name of parent Folder (Foreign Key: directus_folders)                         | 
+| upload_user                 | User who uploaded the file                                                    | 
+| upload_date                 | When the file was uploaded                                                    | 
+| storage_adapter             | Which storage adapter was used to store the file                              | 
+
+### directus_folders
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| name                        | Name of the folder                                                            | 
+| parent_folder               | Name of parent Folder (Foreign Key: directus_folders)                         | 
+
+### directus_migrations
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------|
+| ???                         | Primary Key                                                                   | 
+
+### directus_permissions
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| collection                  | Collection these permissions apply to (Foreign Key: directus_collections)     | 
+| role                        | Role these permissions apply to (Foreign Key: directus_roles)                 | 
+| status                      | Status these permissions apply to (from Collection's Status-Mapping)          | 
+| allowed_statuses            | Which Status-Mapping options can be chosen                                    | 
+| create                      | "Create Item access (none, all)"                                              | 
+| read                        | "Read/View Item access (none, user, group, all)"                              | 
+| update                      | "Update/Edit Item access (none, user, group, all)"                            | 
+| delete                      | "Hard-Delete Item access (none, user, group, all)"                            | 
+| navigate                    |                                                                               | 
+| comment                     | "Ability to comment on items (none, all, force)"                              | 
+| read_field_blacklist        | CSV of field names that can't be Read/Viewed                                  | 
+| write_field_blacklist       | CSV of field names that can't be Created/Updated/Edited                       | 
+
+### directus_relations
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| collection_a                | Collection name (A) for relationship                                          | 
+| field_a                     | Field name (A) for relationship                                               | 
+| junction_key_a              | Field name (A) for the junction table (M2M and M2MM only)                     | 
+| junction_collection         | Collection name for the junction table (M2M and M2MM only)                    | 
+| junction_mixed_collections  | CSV of collection names allowed in relationship (M2MM only)                   | 
+| junction_key_b              | Field name (B) for the junction table (M2M and M2MM only)                     | 
+| collection_b                | Collection name (B) for relationship                                          | 
+| field_b                     | Field name (B) for relationship                                               | 
+
+### directus_revisions
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| activity                    | Parent activity ID (Foreign Key: directus_activity)                           | 
+| collection                  | Name of Collection where item was updated (Foreign Key: directus_collections) | 
+| item                        | ID of Item that was updated (Foreign Key: directus_revisions.collection)      | 
+| data                        | JSON of this entire item after update                                         | 
+| delta                       | JSON of changes made to this item after update                                | 
+| parent_item                 | ID of parent Item (relational edits only)                                     | 
+| parent_collection           | ID of parent Collection (relational edits only)                               | 
+| parent_changed              |                                                                               | 
+
+### directus_roles
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| name                        | Name of this role                                                             | 
+| description                 | Description of this role                                                      | 
+| ip_whitelist                | CSV of IPs allowed to connect to the API/App                                  | 
+| nav_blacklist               | CSV of navigation items IDs to hide                                           | 
+| directus_settings           |                                                                               | 
+| id                          | Primary Key                                                                   | 
+| scope                       | "The scope of the setting (global, an extension id, etc)"                     | 
+| key                         | The key (name) of the settings option. Must be unique within scope            | 
+| value                       | The value of the settings option                                              | 
+
+### directus_user_roles
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| user                        | User's ID (Foreign Key: directus_users)                                       | 
+| role                        | Role's ID (Foreign Key: directus_roles)                                       | 
+
+### directus_users
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
+| id                          | Primary Key                                                                   | 
+| status                      | "Status of the user (active, draft, suspended, deleted)"                      | 
+| first_name                  | First name (given) of the user                                                | 
+| last_name                   | Last name (surname) of the user                                               | 
+| email                       | Email of the user. Must be unique within users                                | 
+| email_notifications         | If the user should recieve email updates from this instance                   | 
+| password                    | Hashed password of user                                                       | 
+| avatar                      | ID of file/image used as user's avatar (Foreign Key: directus_files)          | 
+| company                     | Company the user works for                                                    | 
+| title                       | Title/Position of user                                                        | 
+| locale                      | Locale of user for multilingual support in App                                | 
+| high_contrast_mode          | If the high-contrast mode should be used in the App                           | 
+| locale_options              |                                                                               | 
+| timezone                    | Timezone of the user                                                          | 
+| last_access                 | Datetime of user's last access. Used to check if online                       | 
+| last_page                   | Last page user accessed. Used to return user to same page during next session | 
+| token                       | Static API token for connecting to the API with this user's permissions       | 
+| invite_token                | Token used to confirm user invitations                                        | 
+| invite_accepted             | ??? Move to status?                                                           | 
