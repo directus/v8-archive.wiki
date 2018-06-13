@@ -10,3 +10,4 @@ thumbnail | not_found_location | This image will be used when trying to generate
 thumbnail | dimensions      | Comma separate value of dimensions in <width>x<height> format | 200x200
 thumbnail | quality_tags    | Key-Value json string of qualities tagged with a name. Ex: `{"best": 100}`. Ranging from 0 to 100. 0 = Worst quality and smaller file size to 100 best quality biggest file size. | `{"poor": 25, "good": 50, "better":  75, "best": 100}`
 thumbnail | actions         | **WIP**; List options to perform different thumbnail generation actions. | `contain` and `crop`
+thumbnail | cache_ttl       | Cache time to live in seconds. It sets HTTP `max-age` and `Expires` datetime. Default: `86400` seconds = 1 day
