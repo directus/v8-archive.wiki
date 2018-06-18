@@ -115,3 +115,5 @@ php bin/directus log:prune <days>
 `<days>` is optional. The default value is `30` days.
 
 Cleans all the logs that were last modified `<days>` ago. it uses [`filemtime`](http://php.net/manual/en/function.filemtime.php) function to determine the last modified time.
+
+> You can setup a cronjob that runs every x hour to clean old files.
