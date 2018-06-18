@@ -1,15 +1,15 @@
 1. Clone repo fresh (OR REMOVE OWN CONFIG)
+4. Update the version number in `package.json`
 2. Install vendor dependencies using optimization flag  
   `composer install -a`
-3. Remove everything that's not needed in production. Things that need to stay:
-  * `vendor`
-  * `src`
-  * `public`
+3. Remove everything that's not needed in production. Things that need to stay:  
+  * `bin`
   * `config`
   * `logs `
   * `migrations`
-  * `bin`
-4. Update the version number in `package.json`
+  * `public`
+  * `src`
+  * `vendor`
 5. Clone and build the extensions repo, and copy `dist` into `/public/extensions/core`
 6. Remove `.git` folder(s) recursively:
   `( find . -type d -name ".git" && find . -name ".gitignore" && find . -name ".gitmodules" ) | xargs rm -rf` 
