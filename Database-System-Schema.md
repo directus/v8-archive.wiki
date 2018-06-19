@@ -189,7 +189,11 @@
 | description                 | Description of this role                                                      | 
 | ip_whitelist                | CSV of IPs allowed to connect to the API/App                                  | 
 | nav_blacklist               | CSV of navigation items IDs to hide                                           | 
-| directus_settings           |                                                                               | 
+
+### directus_settings  
+
+| Field                       | Notes                                                                         | 
+|-----------------------------|-------------------------------------------------------------------------------| 
 | id                          | Primary Key                                                                   | 
 | scope                       | "The scope of the setting (global, an extension id, etc)"                     | 
 | key                         | The key (name) of the settings option. Must be unique within scope            | 
