@@ -34,6 +34,8 @@
 | collection                  | Collection affected                                                           | 
 | item                        | Item affected                                                                 | 
 | comment                     | Explanation left by who performed                                             | 
+| datetime_edited             | Comment last edited datetime                                                  |
+| deleted_comment             | Whether the comment was deleted or not                                        |
 
 ### directus_activity_seen
 
@@ -59,6 +61,7 @@
 | view_type                   | Listing view type (eg: tabular)                                               | 
 | view_query                  |                                                                               | 
 | view_options                | JSON of view options used                                                     | 
+| translation                 | JSON field of optional user translations for additional names of the field    |
 
 ### directus_collections
 
@@ -71,7 +74,7 @@
 | hidden                      | If this collection is globally hidden                                         | 
 | single                      | If this collection will only ever have one item                               | 
 | translation                 | JSON of translations                                                          | 
-| comment                     | A description of this collection                                              | 
+| note                        | A description of this collection                                              | 
 | icon                        | Material Design icon name for the collection                                  | 
 
 ### directus_fields
@@ -81,8 +84,7 @@
 | id                          | Primary Key                                                                   | 
 | collection                  | Name of parent Collection (Foreign Key: directus_collections)                 | 
 | field                       | "Name of field, typically a database column name"                             | 
-| type                        | "Directus datatype, an extended set of SQL datatypes"                         | 
-| relationship_type           |                                                                               | 
+| type                        | "Directus datatype, an extended set of SQL datatypes"                         |                                                                          
 | interface                   | Interface id                                                                  | 
 | options                     | JSON of interface option values                                               | 
 | locked                      | "If this field is locked from editing, typically system fields"               | 
@@ -130,9 +132,15 @@
 
 ### directus_migrations
 
+Phinx migrations table, record all migrations executed.
+
 | Field                       | Notes                                                                         | 
 |-----------------------------|-------------------------------------------------------------------------------|
-| ???                         | Primary Key                                                                   | 
+| version                     | Migration version                                                             |
+| migration_name              | Migration name                                                                | 
+| start_time                  | Migration start datetime                                                      |
+| end_time                    | Migration end datetime                                                        |
+| breakpoint                  | ???                                                                           |
 
 ### directus_permissions
 
@@ -185,6 +193,7 @@
 | Field                       | Notes                                                                         | 
 |-----------------------------|-------------------------------------------------------------------------------| 
 | id                          | Primary Key                                                                   | 
+| external_id                 | SCIM External ID                                                              | 
 | name                        | Name of this role                                                             | 
 | description                 | Description of this role                                                      | 
 | ip_whitelist                | CSV of IPs allowed to connect to the API/App                                  | 
@@ -230,3 +239,4 @@
 | token                       | Static API token for connecting to the API with this user's permissions       | 
 | invite_token                | Token used to confirm user invitations                                        | 
 | invite_accepted             | ??? Move to status?                                                           | 
+| external_id                 | SCIM External ID                                                              | 
