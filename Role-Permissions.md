@@ -1,31 +1,33 @@
 ## Create
-* `none` (or `NULL`, default)
-* `full`
+* `none` (or `NULL`, default) Can not create any items
+* `full` Can create items
 
 ## Read
-* `none` (or `NULL`, default)
-* `mine`
-* `role`
-* `full`
+* `none` (or `NULL`, default) Can not view any items
+* `mine` Can only view _their_ items
+* `role` Can only view items created by members of this role
+* `full` Can view all items
 
 ## Update
-* `none` (or `NULL`, default)
-* `mine`
-* `role`
-* `full`
+* `none` (or `NULL`, default) Can not update any items
+* `mine` Can only update _their_ items
+* `role` Can only update items created by members of this role
+* `full` Can update all items
 
 ## Delete
-* `none` (or `NULL`, default)
-* `mine`
-* `role`
-* `full`
+* `none` (or `NULL`, default) Can not delete any items
+* `mine` Can only delete _their_ items
+* `role` Can only delete items created by members of this role
+* `full` Can delete all items
 
 ## Comment
-* `none`
-* `add`
-* `edit` (or `NULL`, default)
-* `full`
+* `none` Can not comment
+* `create` Can add comments
+* `update` (or `NULL`, default) Can add and edit their comments
+* `full` Can add comments, and can edit any comments (including other users)
 
-## Explain
+## Explain (Force)
 * `none` (or `NULL`, default)
-* `force`
+* `create` Requires a "commit" message on Create
+* `update` Requires a "commit" message on Update
+* `always` Requires a "commit" message on Create and Update
