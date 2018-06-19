@@ -27,7 +27,7 @@
 * `full` Can add comments, and can edit any comments (including other users)
 
 ## Explain (Force)
-* `none` (or `NULL`, default)
-* `create` Requires a "commit" message on Create
-* `update` Requires a "commit" message on Update
-* `always` Requires a "commit" message on Create and Update
+* `none` (or `NULL`, default) Never requires "commit" comment
+* `create` Requires a "commit" comment on Create
+* `update` Requires a "commit" comment on Update
+* `always` Requires a "commit" comment on Create and Update
