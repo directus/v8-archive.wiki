@@ -2,6 +2,7 @@
 4. Update the version number in `package.json`
 2. Install vendor dependencies using optimization flag  
   `composer install -a`
+2. Install and build extensions (`cd extensions && npm install && npm run build`)
 3. Remove everything that's not needed in production. Things that need to stay:  
   * `bin`
   * `config`
@@ -10,7 +11,6 @@
   * `public`
   * `src`
   * `vendor`
-5. Clone and build the extensions repo, and copy `dist` into `/public/extensions/core`
 6. Remove `.git` folder(s) recursively:
   `( find . -type d -name ".git" && find . -name ".gitignore" && find . -name ".gitmodules" ) | xargs rm -rf` 
 7. Create new git history `git init`
