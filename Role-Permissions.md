@@ -23,8 +23,8 @@
 ## Comment
 * `none` Can not comment
 * `create` Can add comments
-* `update` (or `NULL`, default) Can add and edit their comments
-* `full` Can add comments, and can edit any comments (including other users)
+* `update` (or `NULL`, default) Can add, edit and delete their comments
+* `full` Can add, edit and delete any comments (including other users)
 
 ## Explain (Force)
 * `none` (or `NULL`, default) Never requires "commit" comment
