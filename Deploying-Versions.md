@@ -1,5 +1,5 @@
 1. Clone repo fresh (OR REMOVE OWN CONFIG)
-4. Update the version number in `package.json`
+4. Update the version number in `package.json` and `src/core/Directus/Application/Application.php` (`DIRECTUS_VERSION` constant)
 2. Install vendor dependencies using optimization flag  
   `composer install -a`
 2. Install and build extensions (`cd extensions && npm install && npm run build`)
