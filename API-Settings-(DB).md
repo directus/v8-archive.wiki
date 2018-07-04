@@ -5,7 +5,7 @@ global    | auto_sign_out   | Seconds until the auth token to expire after creat
 global    | default_limit   | Number of items per request
 global    | logo            | The project image logo url
 global    | sort_null_last  | Set the null values at last when sorting. Default `1`.
-files     | file_naming     | uploaded image naming. `file_id`, `file_hash`, otherwise the original name
+files     | file_naming     | uploaded image naming. `file_id`, `file_hash`, otherwise the original sanitized name. Replacing spaces with `_` (underscore) and leading `.` (dots) with `dot-`.
 files     | youtube_api_key | Youtube API key used by to fetch video information when upload a youtube link
 thumbnail | not_found_location | This image will be used when trying to generate a thumbnail with invalid options or an error happens on the server trying to create the image) | Returns 404
 thumbnail | dimensions      | Comma separate value of dimensions in <width>x<height> format | 200x200
