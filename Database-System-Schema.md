@@ -25,8 +25,7 @@
 | Field                       | Notes                                                                         | 
 |-----------------------------|-------------------------------------------------------------------------------| 
 | id                          | Primary Key                                                                   | 
-| type                        | "Action type (AUTH, ITEM, ERROR)"                                             | 
-| action                      | "What performed (LOGIN, ATTEMPT, CREATE, UPDATE, DELETE, ALTER)"              | 
+| action                      | What performed (authentication, create, update, delete, comment, etc)         | 
 | user                        | Who performed (Foreign Key: directus_users)                                   | 
 | datetime                    | When performed                                                                | 
 | ip                          | IP of who performed                                                           | 
@@ -45,21 +44,20 @@
 | activity                    | Referenced activity (Foreign Key: directus_activity)                          | 
 | user                        | User who saw (Foreign Key: directus_users)                                    | 
 | seen                        | If the user has seen this item                                                | 
-| archived                    |                                                                               | 
 
 ### directus_collection_presets
 
 | Field                       | Notes                                                                         | 
 |-----------------------------|-------------------------------------------------------------------------------| 
 | id                          | Primary Key                                                                   | 
-| title                       | "Title of bookmark, NULL values define default preset"                        | 
-| user                        | "Assigned user, NULL for global (Foreign Key: directus_users)"                | 
-| role                        | "Assigned role, NULL for global (Foreign Key: directus_roles)"                | 
+| title                       | Title of bookmark, NULL values define default preset                          | 
+| user                        | Assigned user, NULL for global (Foreign Key: directus_users)                  | 
+| role                        | Assigned role, NULL for global (Foreign Key: directus_roles)                  | 
 | collection                  | Which collection this is for                                                  | 
 | search_query                | Search query string to filter on                                              | 
 | filters                     | JSON of filter options to apply                                               | 
 | view_type                   | Listing view type (eg: tabular)                                               | 
-| view_query                  |                                                                               | 
+| view_query                  | JSON of all query parameters (eg: sorting)                                    | 
 | view_options                | JSON of view options used                                                     | 
 | translation                 | JSON field of optional user translations for additional names of the field    |
 
@@ -67,9 +65,9 @@
 
 | Field                       | Notes                                                                         | 
 |-----------------------------|-------------------------------------------------------------------------------| 
-| id                          | Primary Key                                                                   | 
-| collection                  | "Name of collection to manage, must match database table"                     | 
-| item_name_template          |                                                                               | 
+| collection                  | Primary Key. Name of collection to manage, must match database table          |
+| managed                     | If the table is managed by Directus. Otherwise it is ignored.                 | 
+| item_name_template          | A Mustache template that defines how items are labeled                        | 
 | preview_url                 | URL using Twig templating for previewing items in this collection             | 
 | hidden                      | If this collection is globally hidden                                         | 
 | single                      | If this collection will only ever have one item                               | 
@@ -83,11 +81,11 @@
 |-----------------------------|-------------------------------------------------------------------------------| 
 | id                          | Primary Key                                                                   | 
 | collection                  | Name of parent Collection (Foreign Key: directus_collections)                 | 
-| field                       | "Name of field, typically a database column name"                             | 
-| type                        | "Directus datatype, an extended set of SQL datatypes"                         |                                                                          
+| field                       | Name of field, typically a database column name                               | 
+| type                        | Directus datatype, an extended set of SQL datatypes                           |                                                                          
 | interface                   | Interface id                                                                  | 
 | options                     | JSON of interface option values                                               | 
-| locked                      | "If this field is locked from editing, typically system fields"               | 
+| locked                      | If this field is locked from editing, typically system fields                 | 
 | translation                 | JSON of translations                                                          | 
 | validation                  | A RegEx to validate the input against                                         | 
 | readonly                    | If the field is globally read-only                                            | 
@@ -95,9 +93,9 @@
 | hidden_input                | If the field is hidden globally on the Item Detail page                       | 
 | hidden_list                 | If the field is hidden globally on the Item Listing page                      | 
 | sort                        | Used to order the fields on the item detail page                              | 
-| view_width                  | "Width of field, makes masonry layouts possible (`1`, `2`, `3`, or `4`)"      | 
+| view_width                  | Width of field, makes masonry layouts possible (`1`, `2`, `3`, or `4`)        | 
 | note                        | A helpful note for users                                                      | 
-| group                       |                                                                               | 
+| group                       | Used for grouping fields (Foreign Key: directus_fields)                       | 
 
 ### directus_files
 
@@ -150,13 +148,13 @@ Phinx migrations table, record all migrations executed.
 | collection                  | Collection these permissions apply to (Foreign Key: directus_collections)     | 
 | role                        | Role these permissions apply to (Foreign Key: directus_roles)                 | 
 | status                      | Status these permissions apply to (from Collection's Status-Mapping)          | 
-| allowed_statuses            | Which Status-Mapping options can be chosen                                    | 
-| create                      | "Create Item access (none, all)"                                              | 
-| read                        | "Read/View Item access (none, user, group, all)"                              | 
-| update                      | "Update/Edit Item access (none, user, group, all)"                            | 
-| delete                      | "Hard-Delete Item access (none, user, group, all)"                            | 
-| navigate                    |                                                                               | 
-| comment                     | "Ability to comment on items (none, all, force)"                              | 
+| *allowed_statuses           | Which Status-Mapping options can be chosen                                    | 
+| create                      | Create Item access                                                            | 
+| read                        | Read/View Item access                                                         | 
+| update                      | Update/Edit Item access                                                       | 
+| delete                      | Hard-Delete Item access                                                       | 
+| comment                     | Ability to comment on items                                                   | 
+| explain                     | Ability to force a comment on when updating items                             | 
 | read_field_blacklist        | CSV of field names that can't be Read/Viewed                                  | 
 | write_field_blacklist       | CSV of field names that can't be Created/Updated/Edited                       | 
 
@@ -186,7 +184,7 @@ Phinx migrations table, record all migrations executed.
 | delta                       | JSON of changes made to this item after update                                | 
 | parent_item                 | ID of parent Item (relational edits only)                                     | 
 | parent_collection           | ID of parent Collection (relational edits only)                               | 
-| parent_changed              |                                                                               | 
+| parent_changed              | ???                                                                           | 
 
 ### directus_roles
 
@@ -204,7 +202,7 @@ Phinx migrations table, record all migrations executed.
 | Field                       | Notes                                                                         | 
 |-----------------------------|-------------------------------------------------------------------------------| 
 | id                          | Primary Key                                                                   | 
-| scope                       | "The scope of the setting (global, an extension id, etc)"                     | 
+| scope                       | The scope of the setting (global, an extension id, etc)                       | 
 | key                         | The key (name) of the settings option. Must be unique within scope            | 
 | value                       | The value of the settings option                                              | 
 
@@ -221,7 +219,7 @@ Phinx migrations table, record all migrations executed.
 | Field                       | Notes                                                                         | 
 |-----------------------------|-------------------------------------------------------------------------------| 
 | id                          | Primary Key                                                                   | 
-| status                      | "Status of the user (active, draft, suspended, deleted)"                      | 
+| status                      | Status of the user (active, draft, suspended, deleted)                        | 
 | first_name                  | First name (given) of the user                                                | 
 | last_name                   | Last name (surname) of the user                                               | 
 | email                       | Email of the user. Must be unique within users                                | 
@@ -231,12 +229,12 @@ Phinx migrations table, record all migrations executed.
 | company                     | Company the user works for                                                    | 
 | title                       | Title/Position of user                                                        | 
 | locale                      | Locale of user for multilingual support in App                                | 
-| high_contrast_mode          | If the high-contrast mode should be used in the App                           | 
-| locale_options              |                                                                               | 
+| theme                       | JSON of CSS colors to use (eg: dark-mode or high-contrast-mode                | 
+| locale_options              | Provides additional support for languages, etc                                | 
 | timezone                    | Timezone of the user                                                          | 
 | last_access                 | Datetime of user's last access. Used to check if online                       | 
 | last_page                   | Last page user accessed. Used to return user to same page during next session | 
+| last_ip                     | Last IP user used to access                                                   | 
+| last_login                  | Datetime of user's last login                                                 | 
 | token                       | Static API token for connecting to the API with this user's permissions       | 
-| invite_token                | Token used to confirm user invitations                                        | 
-| invite_accepted             | ??? Move to status?                                                           | 
 | external_id                 | SCIM External ID                                                              | 
