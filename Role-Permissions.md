@@ -22,6 +22,7 @@
 
 ## Comment
 * `none` Can not comment
+* `read` Can only see comments
 * `create` Can add comments
 * `update` (or `NULL`, default) Can add, edit and delete their comments
 * `full` Can add, edit and delete any comments (including other users)
