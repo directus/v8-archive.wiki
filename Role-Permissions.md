@@ -29,6 +29,6 @@
 
 ## Explain (Force)
 * `none` (or `NULL`, default) Never requires "commit" comment
-* `create` Requires a "commit" comment on Create
-* `update` Requires a "commit" comment on Update
+* `on_create` Requires a "commit" comment on Create
+* `on_update` Requires a "commit" comment on Update
 * `always` Requires a "commit" comment on Create and Update
