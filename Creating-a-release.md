@@ -1,6 +1,6 @@
-* Step 1: Updating `master`
-* Step 2: Creating a bundled build
-* Step 3: Creating the release on GitHub
+* [Step 1: Updating `master`](https://github.com/directus/api/wiki/Creating-a-release#step-1-updating-master)
+* [Step 2: Creating a bundled build](https://github.com/directus/api/wiki/Creating-a-release#step-2-creating-a-bundled-build)
+* [Step 3: Creating the release on GitHub](https://github.com/directus/api/wiki/Creating-a-release#step-3-creating-the-release-on-github)
 
 # Step 1: Updating `master`
 1. Clone the api repo (use the `develop` branch
