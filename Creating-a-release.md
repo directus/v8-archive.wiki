@@ -235,6 +235,6 @@ $ git push origin build
 # Step 3: Creating the release on GitHub
 1. Download a `.zip` copy of the build branch from GitHub
 2. On the releases page, draft a new release
-3. **Make sure to use `master` as Target
+3. **Make sure to use `master` as Target**
 4. Attach the downloaded `.zip` from step 1 as a binary to the release
 5. Publish the release!
