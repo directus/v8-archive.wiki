@@ -10,7 +10,7 @@ Collection to which the permission applies. This is a foreign key to the `direct
 ## Role (`role`)
 What role this permission applies to. This is a foreign key to the `directus_roles` table.
 
-## Status
+## Status (`status`)
 If the collection has a status field in it, this field sets to which of these statuses the permission applies. This can only hold one status which should match the name in the status mapping option of the status field.
 
 ## Status Blacklist (`status_blacklist`)
