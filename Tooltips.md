@@ -1,7 +1,5 @@
 # Tooltips
 
-![Tooltip example 1](/img/tooltips/tooltip-1.png)
-
 Directus uses the [`v-tooltip`](https://github.com/Akryum/v-tooltip) library to provide helpful information to users on hover. You can easily add tooltips to any element by adding the `v-tooltip` directive:
 
 ```vue
