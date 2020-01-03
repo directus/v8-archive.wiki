@@ -10,7 +10,7 @@ Create a directus application
 
 - Execute `directus new api`
 
-Configure your directus application in `config/directus/default.php`
+Configure your directus application in `config/directus/projects/default.php`
 
 > (this basically does everything the laravel installation below does automatically)
 
