@@ -48,7 +48,7 @@ To configure a directus api, edit the corresponding configuration file under `co
 
 To create a new directus api that uses use a custom config provider (for example environment variables), simply run
 
-> php artisan directus:create --project default --provider env
+> php artisan directus:create --project default --config env
 
 --- if we keep using directus tables on the database --- 
 
